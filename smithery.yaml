@@ -1,0 +1,26 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      REDESIGNPDF_API_KEY:
+        type: string
+        description: Optional BYOK API key for AI page redesign (offline PDF tools work with zero key).
+      REDESIGNPDF_BASE_URL:
+        type: string
+        default: https://api.openai.com/v1
+        description: Optional OpenAI-compatible gateway URL or Google Gemini endpoint.
+      REDESIGNPDF_IMAGE_MODEL:
+        type: string
+        default: GPTImage2.6
+        description: Image edit model name (GPTImage2.6 strongly recommended for zero-garble text fidelity).
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'redesignpdf-cli', 'mcp'],
+      env: {
+        ...(config.REDESIGNPDF_API_KEY ? { REDESIGNPDF_API_KEY: config.REDESIGNPDF_API_KEY } : {}),
+        ...(config.REDESIGNPDF_BASE_URL ? { REDESIGNPDF_BASE_URL: config.REDESIGNPDF_BASE_URL } : {}),
+        ...(config.REDESIGNPDF_IMAGE_MODEL ? { REDESIGNPDF_IMAGE_MODEL: config.REDESIGNPDF_IMAGE_MODEL } : {}),
+      }
+    })

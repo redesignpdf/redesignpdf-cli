@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.redesignpdf/redesignpdf-cli",
+  "description": "PDF CLI & MCP Server: offline scan darken/dark-mode/deskew/flatten, OCR searchable PDF & BYOK AI.",
+  "repository": {
+    "url": "https://github.com/redesignpdf/redesignpdf-cli",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "redesignpdf-cli",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "REDESIGNPDF_API_KEY",
+          "description": "Optional BYOK API key for pdf_redesign_page (not needed for the 7 offline tools).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "REDESIGNPDF_BASE_URL",
+          "description": "Optional OpenAI-compatible gateway URL or Gemini API base URL.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "REDESIGNPDF_IMAGE_MODEL",
+          "description": "Image edit model name (default: GPTImage2.6 — recommended for crisp, zero-garble text).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

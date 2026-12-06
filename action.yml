@@ -1,0 +1,37 @@
+name: "RedesignPDF CLI Action"
+description: "Run offline PDF cleanup (darken, dark-mode, deskew, flatten, inspect), OCR searchable PDF assembly, or BYOK AI redesign in GitHub Actions."
+author: "RedesignPDF"
+branding:
+  icon: "file-text"
+  color: "blue"
+inputs:
+  args:
+    description: "Arguments passed to `redesignpdf` CLI (e.g. `darken scan.pdf -o clean.pdf --searchable`)."
+    required: true
+  api-key:
+    description: "Optional BYOK REDESIGNPDF_API_KEY (only needed for `redesign` command)."
+    required: false
+  base-url:
+    description: "Optional REDESIGNPDF_BASE_URL for OpenAI-compatible or Gemini gateways."
+    required: false
+  image-model:
+    description: "Optional REDESIGNPDF_IMAGE_MODEL (recommended: GPTImage2.6)."
+    required: false
+    default: "GPTImage2.6"
+runs:
+  using: "composite"
+  steps:
+    - name: Install poppler & tesseract
+      shell: bash
+      run: |
+        if ! command -v pdftoppm >/dev/null 2>&1 || ! command -v tesseract >/dev/null 2>&1; then
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-eng
+        fi
+    - name: Run redesignpdf
+      shell: bash
+      env:
+        REDESIGNPDF_API_KEY: ${{ inputs.api-key }}
+        REDESIGNPDF_BASE_URL: ${{ inputs.base-url }}
+        REDESIGNPDF_IMAGE_MODEL: ${{ inputs.image-model }}
+      run: |
+        npx --yes redesignpdf-cli ${{ inputs.args }}
